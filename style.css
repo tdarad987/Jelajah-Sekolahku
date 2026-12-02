@@ -1,4 +1,4 @@
-/* Variabel dan aturan dasar */
+﻿/* Variabel dan aturan dasar */
 :root {
   --ink: #132b3a;
   --muted: #647987;
@@ -145,9 +145,9 @@ footer { padding: 35px 0; color: #fff; background: #102b39; }
 .footer-info { max-width: 610px; text-align: right; }
 .modal { position: fixed; inset: 0; z-index: 200; display: none; align-items: center; justify-content: center; padding: 20px; background: rgba(8, 25, 34, .75); backdrop-filter: blur(5px); }
 .modal.show { display: flex; }
-.modal-content { position: relative; width: 100%; max-width: 650px; max-height: 90vh; overflow: auto; background: #fff; border-radius: 16px; box-shadow: 0 24px 80px #06172166; animation: modal-in .2s ease-out; }
+.modal-content { position: relative; width: min(650px, calc(100vw - 40px)); max-height: 90vh; overflow-x: hidden; overflow-y: auto; background: #fff; border-radius: 16px; box-shadow: 0 24px 80px #06172166; animation: modal-in .2s ease-out; }
 @keyframes modal-in { from { opacity: 0; transform: translateY(12px) scale(.98); } to { opacity: 1; transform: none; } }
-.gallery { position: relative; padding-bottom: 12px; background: var(--sky); }
+.gallery { position: relative; width: 100%; overflow: hidden; padding-bottom: 12px; background: var(--sky); }
 .gallery > #modal-image { display: block; width: 100%; height: min(52vh, 440px); min-height: 240px; object-fit: contain; background: #102b39; }
 .gallery-control { position: absolute; top: 42%; display: grid; width: 42px; height: 42px; place-items: center; border: 1px solid #fff9; border-radius: 50%; color: var(--ink); background: #fffF; box-shadow: 0 3px 14px #0004; font-size: 30px; line-height: 1; cursor: pointer; }
 .gallery-control:hover { background: #fff; transform: scale(1.05); }
@@ -155,7 +155,7 @@ footer { padding: 35px 0; color: #fff; background: #102b39; }
 .gallery-prev { left: 14px; }
 .gallery-next { right: 14px; }
 .gallery-counter { position: absolute; right: 14px; bottom: 72px; margin: 0; padding: 5px 9px; border-radius: 20px; color: #fff; background: #102b39cc; font-size: 12px; font-weight: 700; }
-.gallery-thumbnails { display: flex; gap: 9px; overflow-x: auto; padding: 11px 14px 2px; scrollbar-width: thin; }
+.gallery-thumbnails { display: flex; width: 100%; gap: 9px; overflow-x: auto; overflow-y: hidden; padding: 11px 14px 2px; scrollbar-width: thin; }
 .gallery-thumbnail { flex: 0 0 76px; height: 56px; overflow: hidden; padding: 0; border: 2px solid transparent; border-radius: 7px; background: #fff; cursor: pointer; opacity: .72; }
 .gallery-thumbnail img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .gallery-thumbnail.active { border-color: var(--gold); box-shadow: 0 0 0 2px var(--blue); opacity: 1; }
@@ -163,7 +163,7 @@ footer { padding: 35px 0; color: #fff; background: #102b39; }
 .modal-text { padding: 23px 26px 26px; }
 .modal-text h2 { margin: 9px 0; font-size: 25px; }
 .modal-text > p { color: var(--muted); font-size: 13px; line-height: 1.7; }
-.close-modal { position: sticky; top: 12px; z-index: 1; float: right; width: 36px; height: 36px; margin: 12px -40px -48px 0; color: var(--ink); background: #fff; border: 1px solid #ffffff66; border-radius: 50%; box-shadow: 0 3px 12px #0002; font-size: 23px; }
+.close-modal { position: absolute; top: 13px; right: 13px; z-index: 5; width: 36px; height: 36px; color: var(--ink); background: #fff; border: 1px solid #ffffff66; border-radius: 50%; box-shadow: 0 3px 12px #0002; font-size: 23px; }
 .close-modal:hover { background: var(--sky); }
 .detail-list { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 18px; }
 .detail-list div { padding: 11px; background: var(--soft); border-radius: 9px; }
@@ -207,7 +207,7 @@ footer { padding: 35px 0; color: #fff; background: #102b39; }
   .footer-content { flex-direction: column; align-items: flex-start; }
   .footer-info { text-align: left; }
   .modal { padding: 12px; }
-  .modal-content { max-height: 94vh; }
+  .modal-content { width: calc(100vw - 24px); max-height: 94vh; }
   .gallery > #modal-image { height: 34vh; min-height: 190px; }
   .gallery-control { top: 38%; width: 38px; height: 38px; }
   .gallery-thumbnail { flex-basis: 66px; height: 50px; }
