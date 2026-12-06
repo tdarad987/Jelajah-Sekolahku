@@ -157,7 +157,7 @@ places.forEach((place) => { const option = document.createElement('option'); opt
 
 const reportsCollection = db ? collection(db, 'laporan_fasilitas') : null;
 
-// Query selalu dibatasi lima dokumen agar sesuai dengan aturan akses prototype.
+// Tampilkan lima laporan terbaru di halaman.
 async function renderReports() {
   const list = $('#report-list');
   list.replaceChildren();
@@ -173,7 +173,8 @@ async function renderReports() {
     snapshot.forEach((documentSnapshot) => {
       const report = documentSnapshot.data();
       const item = document.createElement('li');
-      const title = document.createElement('strong'); title.textContent = `${report.jenisLaporan} · ${report.lokasi}`;
+      const title = document.createElement('strong');
+      title.textContent = `${report.jenisLaporan} · ${report.lokasi}${report.detailLokasi ? ` · ${report.detailLokasi}` : ''}`;
       const description = document.createElement('p'); description.textContent = report.deskripsi;
       const reporter = document.createElement('small'); reporter.textContent = report.namaPelapor;
       item.append(title, description, reporter); list.append(item);
@@ -196,13 +197,18 @@ $('#report-form').addEventListener('submit', async (event) => {
   const form = event.currentTarget; const data = new FormData(form);
   const reporter = String(data.get('reporter') || '').trim();
   const location = String(data.get('location')).trim();
+  const detailLocation = String(data.get('detailLocation') || '').trim();
   const type = String(data.get('type')).trim();
   const description = String(data.get('description')).trim();
   const missing = [];
   if (!reporter) missing.push({ message: 'Nama pelapor wajib diisi.', selector: '[name="reporter"]' });
+  else if (reporter.length < 2) missing.push({ message: 'Nama pelapor harus minimal 2 karakter.', selector: '[name="reporter"]' });
   if (!location) missing.push({ message: 'Lokasi wajib dipilih.', selector: '[name="location"]' });
+  if (!detailLocation) missing.push({ message: 'Detail lokasi atau objek wajib diisi.', selector: '[name="detailLocation"]' });
+  else if (detailLocation.length < 3) missing.push({ message: 'Detail lokasi atau objek harus minimal 3 karakter.', selector: '[name="detailLocation"]' });
   if (!type) missing.push({ message: 'Jenis laporan wajib dipilih.', selector: '[name="type"]' });
   if (!description) missing.push({ message: 'Deskripsi wajib diisi.', selector: '[name="description"]' });
+  else if (description.length < 10) missing.push({ message: 'Deskripsi laporan harus minimal 10 karakter.', selector: '[name="description"]' });
   if (missing.length) {
     $('#form-message').textContent = missing.map((item) => item.message).join(' ');
     form.querySelector(missing[0].selector).focus();
@@ -218,6 +224,7 @@ $('#report-form').addEventListener('submit', async (event) => {
     await addDoc(reportsCollection, {
       namaPelapor: reporter,
       lokasi: location,
+      detailLokasi: detailLocation,
       jenisLaporan: type,
       deskripsi: description,
       createdAt: serverTimestamp()
@@ -227,7 +234,17 @@ $('#report-form').addEventListener('submit', async (event) => {
     await renderReports();
   } catch (error) {
     console.error('Gagal menyimpan laporan Firestore:', error);
-    $('#form-message').textContent = 'Laporan gagal disimpan. Periksa koneksi internet, konfigurasi Firebase, dan Firestore Rules, lalu coba lagi.';
+    const errorCode = error && typeof error === 'object' && 'code' in error && typeof error.code === 'string'
+      ? error.code
+      : 'unknown';
+    const message = errorCode === 'permission-denied'
+      ? 'Firestore menolak akses. Pastikan Rules sudah di-Publish untuk proyek dan database yang benar.'
+      : errorCode === 'unavailable'
+        ? 'Firestore tidak dapat dijangkau. Periksa koneksi internet lalu coba lagi.'
+        : errorCode === 'not-found'
+          ? 'Database Firestore tidak ditemukan. Pastikan database sudah dibuat pada proyek ini.'
+          : 'Periksa konfigurasi Firebase dan Firestore Rules.';
+    $('#form-message').textContent = `Laporan gagal disimpan (${errorCode}). ${message}`;
   } finally {
     submitButton.disabled = false;
   }

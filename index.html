@@ -199,15 +199,20 @@
 
       <form id="report-form" class="report-form" novalidate>
         <label>
-          Nama pelapor <span>(wajib)</span>
+          Nama pelapor <span>(wajib, minimal 2 karakter)</span>
           <input name="reporter" type="text" maxlength="60" required placeholder="Nama panggilan">
         </label>
 
         <label>
-          Lokasi
+          Fasilitas/gedung
           <select name="location" id="report-location" required>
             <option value="">Pilih lokasi</option>
           </select>
+        </label>
+
+        <label>
+          Detail lokasi atau objek <span>(wajib, minimal 3 karakter)</span>
+          <input name="detailLocation" type="text" maxlength="100" required placeholder="Contoh: pintu kamar mandi lantai 1, meja kelas XI DKV">
         </label>
 
         <label>
@@ -223,8 +228,8 @@
         </label>
 
         <label>
-          Deskripsi
-          <textarea name="description" rows="4" maxlength="500" required placeholder="Ceritakan saran atau kondisi fasilitas..."></textarea>
+          Deskripsi <span>(wajib, minimal 10 karakter)</span>
+          <textarea name="description" rows="4" maxlength="500" required placeholder="Contoh: Pintu kamar mandi sulit ditutup atau kaki meja kelas patah. Jelaskan kondisi dan kapan ditemukan."></textarea>
         </label>
 
         <button class="btn-submit" type="submit">Kirim laporan</button>

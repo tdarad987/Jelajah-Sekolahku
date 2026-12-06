@@ -2,27 +2,38 @@ rules_version = '2';
 
 service cloud.firestore {
   match /databases/{database}/documents {
-    match /laporan/{docId} {
+    match /laporan_fasilitas/{docId} {
+      allow read: if true;
+
       allow create: if
         request.resource.data.keys().hasAll([
-          'nama', 'lokasi', 'jenis', 'deskripsi', 'createdAt'
+          'namaPelapor', 'lokasi', 'detailLokasi', 'jenisLaporan', 'deskripsi', 'createdAt'
         ]) &&
         request.resource.data.keys().hasOnly([
-          'nama', 'lokasi', 'jenis', 'deskripsi', 'createdAt'
+          'namaPelapor', 'lokasi', 'detailLokasi', 'jenisLaporan', 'deskripsi', 'createdAt'
         ]) &&
-        request.resource.data.nama is string &&
-        request.resource.data.nama.size() > 0 &&
-        request.resource.data.nama.size() <= 80 &&
-        request.resource.data.lokasi is string &&
-        request.resource.data.lokasi.size() > 0 &&
-        request.resource.data.lokasi.size() <= 100 &&
-        request.resource.data.jenis in ['Saran', 'Laporan'] &&
+        request.resource.data.namaPelapor is string &&
+        request.resource.data.namaPelapor.size() >= 2 &&
+        request.resource.data.namaPelapor.size() <= 60 &&
+        request.resource.data.lokasi in [
+          'Gedung A', 'Parkiran', 'Taman Sekolah', 'Masjid', 'Perpustakaan',
+          'Lapangan Upacara', 'Lapangan Tengah', 'Lapangan Basket', 'Gedung Animax',
+          'Lab DKV', 'Lab GIM', 'Lab Bahasa', 'TEFA DKV', 'TEFA PPLG', 'TEFA TG',
+          'Gedung D', 'Gedung E', 'Gedung M', 'Gedung N', 'Gedung O', 'Gedung Q',
+          'Lobby', 'Kantin', 'UKS', 'Koperasi'
+        ] &&
+        request.resource.data.detailLokasi is string &&
+        request.resource.data.detailLokasi.size() >= 3 &&
+        request.resource.data.detailLokasi.size() <= 100 &&
+        request.resource.data.jenisLaporan in [
+          'Saran', 'Kerusakan', 'Kebersihan', 'Keamanan', 'Lainnya'
+        ] &&
         request.resource.data.deskripsi is string &&
-        request.resource.data.deskripsi.size() > 0 &&
-        request.resource.data.deskripsi.size() <= 2000 &&
+        request.resource.data.deskripsi.size() >= 10 &&
+        request.resource.data.deskripsi.size() <= 500 &&
         request.resource.data.createdAt == request.time;
 
-      allow read, update, delete: if false;
+      allow update, delete: if false;
     }
   }
 }
